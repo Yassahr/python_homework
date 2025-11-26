@@ -53,10 +53,25 @@ def employee_find_2(employee_id):
 
 
 def sort_by_last_name():
-   rows= employees["rows"].sort()
    last_name_column = column_index("last_name")
-   sorted_by_last_name = rows.sort(key=lambda row: row[last_name_column])
-   return sorted_by_last_name
+   employees["rows"].sort(key= lambda row: row[last_name_column])
+   return employees["rows"]
+
+def employee_dict(dict_row):
+    employee_dict_creator=dict(zip(employees['fields'], dict_row))
+    del employee_dict_creator['employee_id']
+    return employee_dict_creator
+   
+def  all_employees_dict():
+    employee_dict_by_id={}
+    for row in  employees["rows"]:
+        employee_dict_by_id[row[0]]=employee_dict(row)
+    return employee_dict_by_id
+
+
+
+
+
 
 
 
