@@ -117,4 +117,18 @@ def create_minutes_list():
 
 minutes_list=create_minutes_list()
 print(minutes_list)
-        
+
+def write_sorted_list():
+    minutes_list.sort(key= lambda row: row[1])
+    minutes_list_ordered=list(map(lambda row: (row[0], datetime.strftime(row[1], "%B %d, %Y")), minutes_list))
+    try:
+        with open('./minutes.csv', 'w', newline='') as file:
+            minutes_note=csv.writer(file)
+            minutes_note.writerow(minutes1['fields'])
+            
+            for row in minutes_list_ordered:
+                minutes_note.writerow(row)
+        return minutes_list_ordered
+
+    except Exception as e:
+        print(f"error{e} have occured")
