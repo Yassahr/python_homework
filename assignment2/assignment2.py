@@ -1,5 +1,7 @@
 import csv
 import os
+import custom_module
+from datetime import datetime
 
 def read_employees():
     headers_dict={}
@@ -69,9 +71,50 @@ def  all_employees_dict():
     return employee_dict_by_id
 
 
+def get_this_value():
+    THISVALUE= os.environ.get("THISVALUE")
+    return THISVALUE
+
+def set_that_secret(set_that_secret):
+    custom_module.set_secret(set_that_secret)
+    print(custom_module.secret)
 
 
 
+def read_minutes():
 
+    def minutes_dictionary(file_path):
+        with open(file_path, 'r') as file:
+            minutes_csv = csv.reader(file)
+            minutes_dict={}
+            rows_list=[]
 
+            for index,row in enumerate(minutes_csv):
+                if index==0:
+                    minutes_dict['fields']=row
+                else:
+                    rows_list.append(tuple(row))
+            minutes_dict['rows']=rows_list
+            return minutes_dict
+      
+    minutes_one_dict=minutes_dictionary('../csv/minutes1.csv')
+    minutes_two_dict=minutes_dictionary('../csv/minutes2.csv')
+    return minutes_one_dict, minutes_two_dict
 
+minutes1, minutes2 =read_minutes()
+print(minutes1)
+print(minutes2)
+        
+def create_minutes_set():
+   minutes_one=set(minutes1['rows'])
+   minutes_two=set(minutes2['rows'])
+   return minutes_one.union(minutes_two)
+minutes_set=create_minutes_set()
+
+def create_minutes_list():
+    minutes_list_holder=list(minutes_set)
+    return list(map(lambda x: (x[0], datetime.strptime(x[1], "%B %d, %Y")),minutes_list_holder))
+
+minutes_list=create_minutes_list()
+print(minutes_list)
+        
