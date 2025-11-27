@@ -53,8 +53,6 @@ def data_type_conversion(value, data_type):
               return float(value)
            case "int":
              return int(value)
-           case "str":
-              return str(value)
     except ValueError as e:
        return e
 
