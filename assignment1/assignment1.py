@@ -3,7 +3,7 @@ def hello():
     return 'Hello!'
 
 def greet(name):
-    return "Hello, " + name + '!'
+    return f'Hello, {name}!'
 
 def calc(num_one, num_two, num_three='multiply'):
     #value of three can be any operator
@@ -34,9 +34,9 @@ def calc(num_one, num_two, num_three='multiply'):
         raise TypeError(f'You can\'t multiply those values!')
   
     except TypeError as e:
-       return e
+       return 'You can\'t multiply those values!'
     except ZeroDivisionError as e:
-       return e
+       return "You can't divide by 0!"
 
 # Create a function called data_type_conversion. It takes two parameters, the value and the name of the data type requested, one of float, str, or int.
 # Return the converted value.
