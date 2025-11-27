@@ -11,7 +11,6 @@ def calc(num_one, num_two, num_three='multiply'):
         #err: "You can't divide by 0!"
         #err: "You can't multiply those values!"(strings)
     try:
-      
       if num_two==0 and num_three=="divide":
          raise ZeroDivisionError("You can't divide by 0!")
       if isinstance(num_two, int) or  isinstance(num_three, int) or isinstance(num_two, float) or  isinstance(num_three, float):
@@ -31,11 +30,10 @@ def calc(num_one, num_two, num_three='multiply'):
             case _: 
                 return "Operand not recognized."
       else:
-        raise TypeError(f'You can\'t multiply those values!')
-  
-    except TypeError as e:
+            raise TypeError
+    except TypeError:
        return 'You can\'t multiply those values!'
-    except ZeroDivisionError as e:
+    except ZeroDivisionError:
        return "You can't divide by 0!"
 
 # Create a function called data_type_conversion. It takes two parameters, the value and the name of the data type requested, one of float, str, or int.
@@ -46,15 +44,17 @@ def calc(num_one, num_two, num_three='multiply'):
 # except you use the value and data type that are passed as parameters -- so again you use a formatted string.
 def data_type_conversion(value, data_type):
     if type(value)==str and (data_type==float or data_type==int):
-       raise ValueError(f'You can\'t convert {value} into a {data_type}')
+       raise ValueError
     try:
         match data_type:
            case "float":
               return float(value)
            case "int":
              return int(value)
-    except ValueError as e:
-       return e
+           case "str":
+             return str(value)
+    except ValueError:
+      return f'You can\'t convert {value} into a {data_type}.'
 
 def grade(*args):
     try:
@@ -67,14 +67,14 @@ def grade(*args):
             return 'A'
         elif average>=80:
             return 'B'
-        elif average>70:
+        elif average>=70:
             return 'C'
         elif average>=60:
             return 'D'
         else:
             return 'F'
-    except TypeError as e:
-       return e
+    except Exception:
+       return 'Invalid data was provided.'
     
       
 def repeat(word, count):
