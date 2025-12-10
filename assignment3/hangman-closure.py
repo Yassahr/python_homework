@@ -15,10 +15,9 @@ def make_hangman(secret_word):
             return True
         else:
             hangman_closure(letter)
-    print('did this functiion run',hangman_closure )
     return hangman_closure
       
-secret_word=str(input('What is the hangman word?'))
+secret_word=str(input('What is the hangman word?')).lower()
 make_hangman(secret_word)
 
 #unable to get nested function to run 
