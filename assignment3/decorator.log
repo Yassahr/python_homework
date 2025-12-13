@@ -1,0 +1,99 @@
+function:tester_function
+
+                                    positional parameters:()
+
+                                    keyword parameters: {}
+
+                                    return: Hello, World!
+
+                                
+function:tester_function_with_args
+
+                                    positional parameters:('a', 'b')
+
+                                    keyword parameters: {}
+
+                                    return: True
+
+                                
+function:tester_function_with_kwargs
+
+                                    positional parameters:()
+
+                                    keyword parameters: {'first_name': 'a', 'last_name': 'b'}
+
+                                    return: {'first_name': 'a', 'last_name': 'b'}
+
+                                
+function:tester_function
+
+                                    timestamp
+
+                                    positional parameters:()
+
+                                    keyword parameters: {}
+
+                                    return: Hello, World!
+
+
+                                
+function:tester_function_with_args
+
+                                    timestamp
+
+                                    positional parameters:('a', 'b')
+
+                                    keyword parameters: {}
+
+                                    return: True
+
+
+                                
+function:tester_function_with_kwargs
+
+                                    timestamp
+
+                                    positional parameters:()
+
+                                    keyword parameters: {'first_name': 'a', 'last_name': 'b'}
+
+                                    return: {'first_name': 'a', 'last_name': 'b'}
+
+
+                                
+function:tester_function
+
+                                    1765576038.470919
+
+                                    positional parameters:()
+
+                                    keyword parameters: {}
+
+                                    return: Hello, World!
+
+
+                                
+function:tester_function_with_args
+
+                                    1765576038.471274
+
+                                    positional parameters:('a', 'b')
+
+                                    keyword parameters: {}
+
+                                    return: True
+
+
+                                
+function:tester_function_with_kwargs
+
+                                    1765576038.4713411
+
+                                    positional parameters:()
+
+                                    keyword parameters: {'first_name': 'a', 'last_name': 'b'}
+
+                                    return: {'first_name': 'a', 'last_name': 'b'}
+
+
+                                
