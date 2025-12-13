@@ -8,11 +8,10 @@
 
 import csv
 import os
-print(os.path.isfile('./csv/employees.csv'))
+full_path = os.path.abspath('.')+'/python_homework/csv/employees.csv'
 
 
-
-with open('./csv/employees.csv', 'r') as file:
+with open(full_path, 'r') as file:
     reader= csv.reader(file)
     next(reader)
     employee_names=[f"{row[1]} {row[2]}" for row in reader] 

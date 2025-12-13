@@ -1,7 +1,8 @@
 def make_hangman(secret_word):
     guesses=[]
     def hangman_closure(letter):
-        letter=str((input('What letter do you want to guess?'))).lower()
+        print('boom')
+        # letter=str((input('What letter do you want to guess?'))).lower()
         guesses.append(letter)
         
         guessed_letters=secret_word
@@ -13,9 +14,10 @@ def make_hangman(secret_word):
         print(guessed_letters)
         if guessed_letters == secret_word:
             return True
-        else:
-            hangman_closure(letter)
     return hangman_closure
+#save func ref then ref
+
+#this is not a decorator rewrite to actually call nested func
       
 secret_word=str(input('What is the hangman word?')).lower()
 make_hangman(secret_word)

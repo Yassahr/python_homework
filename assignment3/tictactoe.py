@@ -56,7 +56,7 @@ class Board:
         outcome_tuple=(is_there_winner, results)
         if is_there_winner!=True and is_board_full!= True:
             return f'{self.turn}\'s turn'
-        else
+        else:
             return tuple
        
             
@@ -70,3 +70,19 @@ class Board:
 
 
 
+# if __name__ == "__main__":
+#     board = Board()
+#     print("Welcome to TicTacToe!")
+#     print(board)
+#     while True:
+#         over, message = board.whats_next()
+#         if over:
+#             print(message)
+#             break
+#         print(message)
+#         move = input("Enter your move: ")
+#         try:
+#             board.move(move)
+#         except TictactoeException as e:
+#             print("Error:", e.message)
+#         print(board)

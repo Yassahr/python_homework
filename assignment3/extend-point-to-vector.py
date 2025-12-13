@@ -5,8 +5,10 @@ class Point:
         self.x=x
         self.y=y
 
-    def equality(self):
-        return self.x==self.y
+    def __eq__(self,another_point_object):
+        x_eq= self.x==another_point_object.x
+        y_eq= self.y==another_point_object.y
+        return ( y_eq and x_eq)
     
     def string_representation(self):
         return f"Point:{self.x},{self.y}"
@@ -16,7 +18,7 @@ class Point:
 
 #Vectors include two point, init params were instructed to keep same  
 class Vector(Point):
-    def __init_(self, x, y):
+    def __init__(self, x, y):
         super().__init__(x,y)
     def string_representation(self):
         return f"Vector: {self.x}, {self.y}"
@@ -25,7 +27,8 @@ class Vector(Point):
        return self.x + self.y
 
 point_1= Point(3, 5)
-equality= point_1.equality()
+point_2= Point(3, 5)
+equality= point_1.__eq__(point_2)
 string_representation= point_1.string_representation()
 euclidian_distance= point_1.euclidian_distance(7, 8)
 print(f'Equality:{equality}, string_representation:{string_representation}, euclidian_distance:{euclidian_distance}')

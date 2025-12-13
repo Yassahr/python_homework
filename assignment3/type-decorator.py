@@ -1,14 +1,14 @@
 
 
 def type_converter(type_of_output):
-    def type_converter(func): #Do not understand how with dec factorys program knows the inner function is the actual decorator
+    def type_converter_dec(func): #Do not understand how with dec factorys program knows the inner function is the actual decorator
         def wrapper(*args, **kwargs):
             input = func(*args, **kwargs)
             return type_of_output(input)
         return wrapper
-    return type_converter
+    return type_converter_dec
 
-@type_converter
+@type_converter(str)
 def return_int():
     return 5
 
