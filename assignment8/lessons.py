@@ -6,4 +6,4 @@ with sqlite3.connect("../db/lesson.db") as conn:
     JOIN line_items li ON o.order_id = li.order_id JOIN products p ON li.product_id = p.product_id;"""
     df = pd.read_sql_query(sql_statement, conn)
     print(df)
-    
+    conn.close()
