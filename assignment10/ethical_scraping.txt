@@ -1,0 +1,9 @@
+Which sections of the website are restricted for crawling?
+    The sections that are restricted for all web scrapers are 
+        User Agent: *
+        <path of site>
+Are there specific rules for certain user agents?
+    certain agents have certains parts of the site they should not access
+Reflect on why websites use robots.txt and write 2-3 sentences explaining its purpose and how it promotes ethical scraping. 
+Its important because it can protect things like IP and prevent lawsuits. If these guidelines are not respected then it can lead to reprucussions down the line, and can also help with brand reputation.
+
